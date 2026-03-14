@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><title>Weather App</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#1a1a2e,#16213e);min-height:100vh;display:flex;justify-content:center;align-items:center;color:#eee}.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border-radius:20px;padding:32px;width:360px;box-shadow:0 8px 32px rgba(0,0,0,.3)}h1{text-align:center;margin-bottom:24px;font-size:24px}.row{display:flex;gap:10px;margin-bottom:20px}input{flex:1;padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,.1);color:#eee;font-size:15px}button{padding:12px 18px;border-radius:10px;border:none;background:#e94560;color:#fff;cursor:pointer;font-size:15px}.info{text-align:center}.temp{font-size:54px;font-weight:700;margin:10px 0}.desc{font-size:18px;opacity:.8;text-transform:capitalize}.details{display:flex;justify-content:space-around;margin-top:20px;font-size:14px;opacity:.75}#error{color:#e74c3c;text-align:center;margin-top:10px}</style>
+</head><body>
+<div class="card">
+<h1>&#127756; Weather App</h1>
+<div class="row"><input type="text" id="city" placeholder="Enter city name..."/><button onclick="getWeather()">Search</button></div>
+<div id="info" class="info" style="display:none">
+<div class="temp"><span id="temp"></span>&#176;C</div>
+<div class="desc" id="desc"></div>
+<div class="details"><span>&#128167; Humidity: <strong id="hum"></strong>%</span><span>&#127786; Wind: <strong id="wind"></strong> m/s</span></div></div>
+<div id="error"></div></div>
+<script>
+// Replace YOUR_API_KEY with your OpenWeatherMap API key
+async function getWeather(){
+const city=document.getElementById('city').value.trim();
+if(!city)return;
+try{
+const r=await fetch(\https://api.openweathermap.org/data/2.5/weather?q=\&appid=YOUR_API_KEY&units=metric\);
+if(!r.ok)throw new Error('City not found');
+const d=await r.json();
+document.getElementById('temp').textContent=Math.round(d.main.temp);
+document.getElementById('desc').textContent=d.weather[0].description;
+document.getElementById('hum').textContent=d.main.humidity;
+document.getElementById('wind').textContent=d.wind.speed;
+document.getElementById('info').style.display='block';
+document.getElementById('error').textContent='';
+}catch(e){document.getElementById('error').textContent=e.message;document.getElementById('info').style.display='none';}}
+</script></body></html>

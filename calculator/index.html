@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><title>Calculator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#1e1e2e;display:flex;justify-content:center;align-items:center;height:100vh;font-family:'Segoe UI',sans-serif}.calc{background:#2a2a3c;border-radius:16px;padding:20px;width:280px;box-shadow:0 8px 32px rgba(0,0,0,.4)}.display{background:#161625;color:#e0e0e0;font-size:28px;text-align:right;padding:14px 16px;border-radius:8px;margin-bottom:16px;min-height:54px;word-break:break-all}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}button{padding:16px;border:none;border-radius:8px;font-size:16px;cursor:pointer;background:#3a3a4e;color:#e0e0e0;transition:.15s}.op{background:#e94560;color:#fff}.eq{background:#27ae60;color:#fff;grid-column:span 2}.zero{grid-column:span 2}button:hover{filter:brightness(1.15)}
+</style>
+</head>
+<body>
+<div class="calc">
+<div class="display" id="display">0</div>
+<div class="grid">
+<button onclick="clr()" class="op">C</button><button onclick="inv()" class="op">+/-</button><button onclick="pct()" class="op">%</button><button onclick="inp('/')" class="op">/</button>
+<button onclick="inp('7')">7</button><button onclick="inp('8')">8</button><button onclick="inp('9')">9</button><button onclick="inp('*')" class="op">x</button>
+<button onclick="inp('4')">4</button><button onclick="inp('5')">5</button><button onclick="inp('6')">6</button><button onclick="inp('-')" class="op">-</button>
+<button onclick="inp('1')">1</button><button onclick="inp('2')">2</button><button onclick="inp('3')">3</button><button onclick="inp('+')" class="op">+</button>
+<button onclick="inp('0')" class="zero">0</button><button onclick="inp('.')">.</button><button onclick="calc()" class="eq">=</button>
+</div></div>
+<script>
+let expr='';const d=document.getElementById('display');
+function inp(v){if(expr==='Error')expr='';expr+=v;d.textContent=expr;}
+function clr(){expr='';d.textContent='0';}
+function inv(){try{expr=String(-eval(expr));d.textContent=expr;}catch{d.textContent='Error';}}
+function pct(){try{expr=String(eval(expr)/100);d.textContent=expr;}catch{d.textContent='Error';}}
+function calc(){try{expr=String(eval(expr.replace('x','*')));d.textContent=expr;}catch{d.textContent='Error';expr='Error';}}
+</script>
+</body></html>
